@@ -14,9 +14,9 @@ https://github.com/user-attachments/assets/4fb54eb3-d642-4bc8-80fa-bd39164c9b9f
 ## Features
 
 - **Cover-Matched Dusk Palette:** Twilight slate-blue and sunset amber-rust gradients sampled from [assets/cover.webp](assets/cover.webp), sized in viewport/root units (`no-repeat`) so expanding the page never stretches the background.
-- **Custom Audio Player & Wavy Scrubber:** Seekable range control with an Android 13–style animated sine-wave progress bar while playing (flattening smoothly on pause and honoring `prefers-reduced-motion`), `±10s` skip buttons, `MediaSession` lock-screen metadata/controls, and a native `<audio controls>` + local MP3 picker fallback.
-- **Live Synced Lyrics:** Single-span synced lyhttps://github.com/<your-username>/almost-us/releases/download/v1.0/almost-us-obs-merged.mp4ric stream with click-to-seek, smooth auto-centering, manual-scroll pause with a `Synced` snap-back button, and a mobile toggle that swaps between the cover artwork and live lyrics.
-- **Links & Downloads:** Direct downloads for the master MP3 ([assets/almost_us.mp3](assets/almost_us.mp3)), timestamped lyrics ([assets/almost_us.lrc](assets/almost_us.lrc)), and cover art ([assets/cover.webp](assets/cover.webp)), alongside Web Share / clipboard link copying and pre-release streaming platform pills.
+- **Custom Audio Player & Wavy Scrubber:** Android 13–style animated wavy progress bar while playing (flattens on pause, honours `prefers-reduced-motion`), `±10s` skip buttons, `MediaSession` lock-screen controls, and a native `<audio controls>` + local MP3 picker fallback.
+- **Live Synced Lyrics:** Single-span synced lyric stream with click-to-seek, smooth auto-centering, manual-scroll pause with a `Synced` snap-back button, and a mobile toggle that swaps between the cover artwork and live lyrics.
+- **Links & Downloads:** Direct downloads for the master MP3 ([assets/almost_us.mp3](assets/almost_us.mp3)), timestamped lyrics ([assets/almost_us.lrc](assets/almost_us.lrc)), and cover art ([assets/cover.webp](assets/cover.webp)), alongside Web Share/clipboard link copying and pre-release streaming platform pills.
 - **Story, Full Lyrics & Credits:** Editorial story section, collapsible full lyrics drawer (`<details>`), release credits, Open Graph link-preview tags, and an inline SVG favicon.
 - **Mobile-Ready & Accessible:** Responsive grid layout down to `320px`, `44px` minimum touch targets, semantic landmarks, `aria-current` lyric tracking, and keyboard/screen-reader support.
 
