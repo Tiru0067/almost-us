@@ -39,6 +39,7 @@
   });
 
   const transport = document.querySelector('#transport');
+  const seekWrap = document.querySelector('.seek-wrap');
   const seek = document.querySelector('#seek');
   const elapsed = document.querySelector('#elapsed');
   const duration = document.querySelector('#duration');
@@ -59,14 +60,10 @@
     const button = document.createElement('button');
     const time = Number(source.dataset.time);
     button.type = 'button';
-    const normalText = document.createElement('span');
-    normalText.className = 'lyric-text';
-    normalText.textContent = source.textContent;
-    const focusedText = document.createElement('span');
-    focusedText.className = 'lyric-text-focused';
-    focusedText.textContent = source.textContent;
-    focusedText.setAttribute('aria-hidden', 'true');
-    button.append(normalText, focusedText);
+    const text = document.createElement('span');
+    text.className = 'lyric-text';
+    text.textContent = source.textContent;
+    button.append(text);
     button.addEventListener('click', () => playFromLyric(time));
     line.append(button);
     liveLyrics.append(line);
@@ -84,7 +81,7 @@
     artwork.hidden = swapCover;
     lyricsToggle.hidden = !mobile.matches;
     lyricsToggle.setAttribute('aria-pressed', String(swapCover));
-    lyricsToggle.title = swapCover ? 'Hide lyrics' : 'Show lyrics';
+    lyricsToggle.setAttribute('data-tooltip', swapCover ? 'Hide lyrics' : 'Show lyrics');
     if (!lyricPanel.hidden && followingLyrics) scrollToLyric(false);
   }
 
@@ -183,13 +180,16 @@
     seek.disabled = back.disabled = play.disabled = forward.disabled = !ready;
     seek.max = ready ? audio.duration : 0;
     seek.value = position;
-    seek.style.setProperty('--progress', `${ready ? position / audio.duration * 100 : 0}%`);
+    const progress = `${ready ? position / audio.duration * 100 : 0}%`;
+    seek.style.setProperty('--progress', progress);
+    seekWrap?.style.setProperty('--progress', progress);
     elapsed.textContent = formatTime(position);
     duration.textContent = ready ? formatTime(audio.duration) : '–:––';
     seek.setAttribute('aria-valuetext', ready ? `${elapsed.textContent} of ${duration.textContent}` : 'Unavailable');
     const playing = !audio.paused && !audio.ended;
     play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     play.toggleAttribute('data-playing', playing);
+    seekWrap?.toggleAttribute('data-playing', playing);
     syncButton.toggleAttribute('data-playing', playing);
     renderLyrics();
   }
@@ -240,40 +240,89 @@
   audio.controls = false;
   transport.hidden = false;
 
-  if (location.protocol === 'http:' || location.protocol === 'https:') {
-    share.hidden = false;
-    share.addEventListener('click', async () => {
-      const url = new URL(location.href);
-      url.hash = '';
-      const shareable = url.href;
-      manualLabel.hidden = true;
-      shareStatus.hidden = false;
-      if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname)) {
-        shareStatus.textContent = 'This is a local preview. Deploy the page before sharing it with someone else.';
+  if (typeof navigator !== 'undefined' && navigator.mediaSession) {
+    try {
+      if (typeof MediaMetadata === 'function') {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'Almost Us',
+          artist: 'Unspoken Gravity',
+          album: 'Almost Us (Single)',
+          artwork: [{ src: 'assets/cover.webp', sizes: '960x960', type: 'image/webp' }]
+        });
+      }
+      navigator.mediaSession.setActionHandler('play', () => startPlayback());
+      navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+      navigator.mediaSession.setActionHandler('seekbackward', details => jumpTo(audio.currentTime - (details?.seekOffset ?? 10)));
+      navigator.mediaSession.setActionHandler('seekforward', details => jumpTo(audio.currentTime + (details?.seekOffset ?? 10)));
+      navigator.mediaSession.setActionHandler('seekto', details => {
+        if (typeof details?.seekTime === 'number') jumpTo(details.seekTime);
+      });
+    } catch {
+      // Ignore Media Session errors on unsupported browsers.
+    }
+  }
+
+  const linksShare = document.querySelector('#links-share');
+  const linksShareMeta = document.querySelector('#links-share-meta');
+  const isWebOrigin = location.protocol === 'http:' || location.protocol === 'https:';
+
+  async function shareRelease(fromLinksCard = false) {
+    if (!isWebOrigin) {
+      if (linksShareMeta) linksShareMeta.textContent = 'Open via a web server or deploy to share a link.';
+      return;
+    }
+    const url = new URL(location.href);
+    url.hash = '';
+    const shareable = url.href;
+    manualLabel.hidden = true;
+    shareStatus.hidden = false;
+    const setStatus = message => {
+      shareStatus.textContent = message;
+      if (fromLinksCard && linksShareMeta) linksShareMeta.textContent = message;
+    };
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname)) {
+      setStatus('This is a local preview. Deploy the page before sharing it with someone else.');
+      return;
+    }
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Almost Us — Unspoken Gravity', url: shareable });
+        shareStatus.hidden = true;
+        if (fromLinksCard && linksShareMeta) linksShareMeta.textContent = 'Release shared.';
         return;
       }
-      try {
-        if (navigator.share) {
-          await navigator.share({ title: 'Almost Us', url: shareable });
-          shareStatus.hidden = true;
-          return;
-        }
-      } catch (error) {
-        if (error.name === 'AbortError') {
-          shareStatus.hidden = true;
-          return;
-        }
+    } catch (error) {
+      if (error.name === 'AbortError') {
+        shareStatus.hidden = true;
+        return;
       }
-      try {
-        await navigator.clipboard.writeText(shareable);
-        shareStatus.textContent = 'Release link copied.';
-      } catch {
-        shareStatus.textContent = 'Copy the link below to share this release.';
-        manualLink.value = shareable;
-        manualLabel.hidden = false;
-        manualLink.focus();
-        manualLink.select();
-      }
-    });
+    }
+    try {
+      await navigator.clipboard.writeText(shareable);
+      setStatus('Release link copied.');
+    } catch {
+      shareStatus.textContent = 'Copy the link below to share this release.';
+      if (fromLinksCard && linksShareMeta) linksShareMeta.textContent = `Copy URL: ${shareable}`;
+      manualLink.value = shareable;
+      manualLabel.hidden = false;
+      manualLink.focus();
+      manualLink.select();
+    }
   }
+
+  if (isWebOrigin) {
+    share.hidden = false;
+    share.addEventListener('click', () => shareRelease(false));
+  }
+  linksShare?.addEventListener('click', () => shareRelease(true));
+
+  const platformPills = document.querySelector('.platform-pills');
+  const platformStatus = document.querySelector('#platform-status');
+  platformPills?.addEventListener('click', event => {
+    const pill = event.target?.closest?.('[data-platform]');
+    if (!pill || !platformStatus) return;
+    const name = pill.getAttribute('data-platform') || 'Streaming';
+    platformStatus.textContent = `${name} distribution is pending for this pre-release. Stream above or download the MP3 directly.`;
+    platformStatus.hidden = false;
+  });
 })();

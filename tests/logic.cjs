@@ -71,6 +71,7 @@ function boot(href, clipboard, isMobile=false, reducedMotion=true) {
   track.paused=false;
   track.events.play();
   assert.equal(get('#play').attributes['aria-label'],'Pause');
+  assert.equal(get('.seek-wrap').attributes['data-playing'],'');
   assert.equal(get('#live-lyrics').children[0].attributes['aria-current'],'true');
   get('#seek').valueAsNumber=13;
   get('#seek').events.input();
@@ -100,6 +101,7 @@ function boot(href, clipboard, isMobile=false, reducedMotion=true) {
   track.paused=true;
   track.events.pause();
   assert.equal(sync.attributes['data-playing'],undefined);
+  assert.equal(get('.seek-wrap').attributes['data-playing'],undefined);
   const scrollsBeforePlay=lyricScroll.scrollCalls.length;
   await get('#play').events.click();
   assert.equal(sync.attributes['data-following'],'');
@@ -156,6 +158,21 @@ function boot(href, clipboard, isMobile=false, reducedMotion=true) {
   await get('#share').events.click();
   assert.equal(get('#manual-link').value,'https://example.com/almost-us/');
   assert.ok(get('#manual-link').selected);
+  assert.match(html,/<meta property="og:image" content="assets\/cover\.webp"/);
+  assert.match(html,/id="links"/);
+  assert.match(html,/<footer class="wrap site-footer">/);
   assert.equal(boot('file:///local/index.html')('#share').hidden,true);
-  console.log('PASS: assets, HTML, no autoplay, audio fallback and local file selection, custom playback controls, lyric sync after seeking, expandable lyrics, and sharing logic.');
+  const fileBoot=boot('file:///local/index.html');
+  await fileBoot('#links-share').events.click();
+  assert.match(fileBoot('#links-share-meta').textContent,/web server or deploy/);
+  get=boot('https://example.com/almost-us/#links',async x=>{written=x;});
+  await get('#links-share').events.click();
+  assert.equal(written,'https://example.com/almost-us/');
+  assert.match(get('#links-share-meta').textContent,/copied/);
+  get('.platform-pills').events.click({
+    target:{closest:()=>({getAttribute:()=>'Spotify'})}
+  });
+  assert.equal(get('#platform-status').hidden,false);
+  assert.match(get('#platform-status').textContent,/Spotify distribution is pending/);
+  console.log('PASS: assets, HTML, no autoplay, audio fallback and local file selection, custom playback controls, lyric sync after seeking, expandable lyrics, release links, and sharing logic.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
