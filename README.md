@@ -4,12 +4,10 @@ A responsive, single-page music release site for **Almost Us** by **Unspoken Gra
 
 ## Demo
 
+- **Live Page:** [tiru0067.github.io/almost-us](https://tiru0067.github.io/almost-us/)
 - **Download MP4 (Release v1.0):** [almost-us-obs-merged.mp4](https://github.com/tiru0067/almost-us/releases/download/v1.0/almost-us-obs-merged.mp4)
 
 https://github.com/user-attachments/assets/4fb54eb3-d642-4bc8-80fa-bd39164c9b9f
-
-
-
 
 ## Features
 
