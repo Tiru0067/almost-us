@@ -11,6 +11,7 @@ A static, single-track release page with an embedded audio player, collapsible l
 - player.js: missing-audio fallback, local preview and sharing.
 - assets/cover.webp: AI reconstruction from the supplied cover screenshot; replace it with the original if you find it.
 - assets/almost_us.mp3: the release track loaded by the player.
+- assets/almost_us.lrc: source timestamps mirrored by the lyric lines in index.html so sync also works when opening the page directly.
 
 ## Before submitting
 - Check play, pause, seeking and duration with your real song, on desktop and a phone-size viewport.

@@ -45,7 +45,7 @@ async function run(){
   }
   await page.locator('#preview-file').waitFor({state:'visible'});
   assert.match(await page.locator('#audio-status').innerText(),/Song file not loaded/);
-  await page.getByRole('link',{name:/Read lyrics/}).click();
+  await page.locator('#lyrics summary').click();
   assert.equal(await page.locator('#lyrics details').getAttribute('open'),'');
   assert.ok((await page.locator('.lyrics-body p').count())>=5);
   await page.locator('#lyrics summary').click();

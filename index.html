@@ -26,18 +26,23 @@
     </header>
     <main id="main" class="wrap">
       <section id="listen" class="release" aria-labelledby="title">
-        <div class="release-info">
-          <figure class="artwork">
-            <img
-              src="assets/cover.webp"
-              alt="Two people sit on a rooftop overlooking city lights at dusk."
-              width="960"
-              height="960"
-            />
-          </figure>
+        <header class="release-heading">
+          <p class="eyebrow"><span aria-hidden="true">01 / </span>The release</p>
+        </header>
+        <figure class="artwork">
+          <img
+            src="assets/cover.webp"
+            alt="Two people sit on a rooftop overlooking city lights at dusk."
+            width="960"
+            height="960"
+          />
+        </figure>
+        <div class="track-details">
           <h1 id="title">Almost <em>Us</em></h1>
-          <p class="release-meta">Unspoken Gravity · Single</p>
-          <section class="player" aria-label="Listen to Almost Us">
+          <p class="release-meta">Unspoken Gravity <span aria-hidden="true">·</span> Single</p>
+        </div>
+        <div class="release-info">
+          <div class="player" role="group" aria-label="Playback controls">
             <audio
               id="track"
               controls
@@ -47,163 +52,193 @@
             >
               Your browser doesn’t support the audio player.
             </audio>
+            <div id="transport" hidden>
+              <input id="seek" type="range" min="0" max="0" value="0" step="any" aria-label="Playback position" disabled />
+              <div class="track-times" aria-hidden="true">
+                <span id="elapsed">0:00</span>
+                <span id="duration">–:––</span>
+              </div>
+              <div class="transport-buttons">
+                <button type="button" id="lyrics-toggle" aria-label="Live lyrics" aria-controls="lyric-panel" aria-pressed="false" title="Show lyrics" hidden>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/>
+                    <path d="M7 8h10M7 12h7"/>
+                  </svg>
+                </button>
+                <button type="button" id="back" aria-label="Back 10 seconds" disabled><span class="skip-icon" aria-hidden="true">↶</span><span aria-hidden="true">10</span></button>
+                <button type="button" id="play" aria-label="Play" disabled><span class="play-icon" aria-hidden="true"></span></button>
+                <button type="button" id="forward" aria-label="Forward 10 seconds" disabled><span aria-hidden="true">10</span><span class="skip-icon" aria-hidden="true">↷</span></button>
+                <button id="share" type="button" aria-label="Share release" title="Share release" hidden>
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 15V3m-4 4 4-4 4 4M7 11H5v9h14v-9h-2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
             <p id="audio-status" class="audio-status" role="status" hidden></p>
             <label id="preview-label" class="preview" hidden
               >Choose the MP3 to preview locally
               <input id="preview-file" type="file" accept=".mp3,audio/mpeg" />
             </label>
-          </section>
-          <div class="links">
-            <button id="share" type="button" hidden>
-              Share release <span aria-hidden="true">↗</span>
-            </button>
           </div>
           <p id="share-status" class="share-status" role="status" hidden></p>
           <label id="manual-label" hidden
             >Release link <input id="manual-link" readonly
           /></label>
         </div>
-        <div class="lyric-preview">
-          <h2 class="eyebrow">From the lyrics</h2>
-          <blockquote>
-            Maybe we're scared of the answer<br />
-            Maybe we're scared it's real<br />
-            Cause every time you get closer<br />
-            <strong>I forget how I'm supposed to feel</strong>
-          </blockquote>
-          <div class="links">
-            <a href="#lyrics">Read lyrics <span aria-hidden="true">↓</span></a>
+        <div class="lyric-preview" id="lyric-panel">
+          <div class="lyric-heading">
+            <h2 class="eyebrow" id="live-lyrics-title">Live lyrics</h2>
+            <button type="button" id="lyric-sync" aria-controls="lyric-scroll" hidden>Synced</button>
+          </div>
+          <div class="lyric-window" id="lyric-scroll" role="region" aria-labelledby="live-lyrics-title" tabindex="0">
+            <p id="lyric-intro">Press play to follow the lyrics.</p>
+            <ol id="live-lyrics" hidden></ol>
           </div>
         </div>
       </section>
       <section id="story" class="lower story" aria-labelledby="story-title">
-        <div>
-          <p class="eyebrow">The story</p>
-          <h2 id="story-title">Somewhere between <em>friends and something more.</em></h2>
-        </div>
-        <p>A jacket left on a chair. A late-night call that lasts until morning.
-          “Almost Us” follows two people whose small gestures are easier to admit than what they feel.</p>
+        <header>
+          <p class="eyebrow"><span aria-hidden="true">02 / </span>The story</p>
+          <h2 id="story-title" class="section-title">Somewhere between <em>friends and something more.</em></h2>
+        </header>
+        <p class="story-copy">A jacket left on a chair. A late-night call that lasts until morning.
+          Both know something has changed, but neither wants to be the first to say it.</p>
       </section>
-      <section id="lyrics" class="lower" aria-label="Lyrics">
+      <section id="lyrics" class="lower full-lyrics" aria-labelledby="full-lyrics-title">
+        <h2 id="full-lyrics-title" class="eyebrow"><span aria-hidden="true">03 / </span>Lyrics</h2>
         <details>
           <summary>
-            <span><span class="index">01</span> Lyrics</span
-            ><span class="plus" aria-hidden="true">+</span>
+            <span class="lyrics-expand-label">Read full lyrics</span>
+            <span class="lyrics-collapse-label">Hide lyrics</span>
+            <span class="plus" aria-hidden="true">+</span>
           </summary>
           <div class="lyrics-body">
             <p>
-              You say you&#x27;re tired,<br />
-              but you don&#x27;t go home<br />
-              I say I&#x27;m fine,<br />
-              but I don&#x27;t wanna be alone<br />
-              You leave your jacket on my chair<br />
-              Like you already live here
+              <span data-time="0">You say you&#x27;re tired,</span><br />
+              <span data-time="2.4">but you don&#x27;t go home</span><br />
+              <span data-time="4.8">I say I&#x27;m fine,</span><br />
+              <span data-time="7.2">but I don&#x27;t wanna be alone</span><br />
+              <span data-time="9.6">You leave your jacket on my chair</span><br />
+              <span data-time="12">Like you already live here</span>
             </p>
             <p>
-              I catch you looking when you think<br />
-              I&#x27;m looking somewhere else<br />
-              We make a joke, then lose the joke<br />
-              Somewhere between hello and close<br />
-              You tell me nothing&#x27;s going on<br />
-              But your eyes don&#x27;t know that song
+              <span data-time="14.4">I catch you looking when you think</span><br />
+              <span data-time="16.8">I&#x27;m looking somewhere else</span><br />
+              <span data-time="19.2">We make a joke, then lose the joke</span><br />
+              <span data-time="21.6">Somewhere between hello and close</span><br />
+              <span data-time="24">You tell me nothing&#x27;s going on</span><br />
+              <span data-time="26.4">But your eyes don&#x27;t know that song</span>
             </p>
             <p>
-              Maybe we&#x27;re scared of the answer<br />
-              Maybe we&#x27;re scared it&#x27;s real<br />
-              Cause every time you get closer<br />
-              I forget how I&#x27;m supposed to feel
+              <span data-time="28.8">Maybe we&#x27;re scared of the answer</span><br />
+              <span data-time="31.2">Maybe we&#x27;re scared it&#x27;s real</span><br />
+              <span data-time="33.6">Cause every time you get closer</span><br />
+              <span data-time="36">I forget how I&#x27;m supposed to feel</span>
             </p>
             <p>
-              We&#x27;re almost us almost something<br />
-              Almost saying what we&#x27;re thinking<br />
-              Almost kissing almost touching<br />
-              Almost too much but not enough<br />
-              We&#x27;re one step from a different story<br />
-              One night from changing everything<br />
-              If we&#x27;re gonna keep pretending<br />
-              Tell me why it feels like love<br />
-              We&#x27;re almost almost us
+              <span data-time="38.4">We&#x27;re almost us almost something</span><br />
+              <span data-time="41.06">Almost saying what we&#x27;re thinking</span><br />
+              <span data-time="43.73">Almost kissing almost touching</span><br />
+              <span data-time="46.4">Almost too much but not enough</span><br />
+              <span data-time="49.06">We&#x27;re one step from a different story</span><br />
+              <span data-time="51.73">One night from changing everything</span><br />
+              <span data-time="54.4">If we&#x27;re gonna keep pretending</span><br />
+              <span data-time="57.06">Tell me why it feels like love</span><br />
+              <span data-time="59.73">We&#x27;re almost almost us</span>
             </p>
             <p>
-              You call me late when you&#x27;re downtown<br />
-              &quot;Are you awake&quot; you know I am<br />
-              You say you just wanted to talk<br />
-              Then you stay until the morning comes<br />
-              Your hand finds mine beneath the table<br />
-              Like it doesn&#x27;t know it&#x27;s not allowed<br />
-              And I keep laughing like it&#x27;s nothing<br />
-              While my heart is getting loud
+              <span data-time="62.4">You call me late when you&#x27;re downtown</span><br />
+              <span data-time="64.8">&quot;Are you awake&quot; you know I am</span><br />
+              <span data-time="67.2">You say you just wanted to talk</span><br />
+              <span data-time="69.6">Then you stay until the morning comes</span><br />
+              <span data-time="72">Your hand finds mine beneath the table</span><br />
+              <span data-time="74.4">Like it doesn&#x27;t know it&#x27;s not allowed</span><br />
+              <span data-time="76.8">And I keep laughing like it&#x27;s nothing</span><br />
+              <span data-time="79.2">While my heart is getting loud</span>
             </p>
             <p>
-              Maybe we&#x27;re scared of the ending<br />
-              Before we even begin<br />
-              Maybe we&#x27;re holding the door open<br />
-              Just scared to walk in
+              <span data-time="81.6">Maybe we&#x27;re scared of the ending</span><br />
+              <span data-time="84">Before we even begin</span><br />
+              <span data-time="86.4">Maybe we&#x27;re holding the door open</span><br />
+              <span data-time="88.8">Just scared to walk in</span>
             </p>
             <p>
-              We&#x27;re almost us almost something<br />
-              Almost saying what we&#x27;re thinking<br />
-              Almost kissing almost touching<br />
-              Almost too much but not enough<br />
-              We&#x27;re one step from a different story<br />
-              One night from changing everything<br />
-              If we&#x27;re gonna keep pretending<br />
-              Tell me why it feels like love<br />
-              We&#x27;re almost almost us
+              <span data-time="91.2">We&#x27;re almost us almost something</span><br />
+              <span data-time="93.86">Almost saying what we&#x27;re thinking</span><br />
+              <span data-time="96.53">Almost kissing almost touching</span><br />
+              <span data-time="99.2">Almost too much but not enough</span><br />
+              <span data-time="101.86">We&#x27;re one step from a different story</span><br />
+              <span data-time="104.53">One night from changing everything</span><br />
+              <span data-time="107.2">If we&#x27;re gonna keep pretending</span><br />
+              <span data-time="109.86">Tell me why it feels like love</span><br />
+              <span data-time="112.53">We&#x27;re almost almost us</span>
             </p>
             <p>
-              Oh-oh almost us<br />
-              Oh-oh close enough<br />
-              Oh-oh tell me what are we waiting for
+              <span data-time="115.2">Oh-oh almost us</span><br />
+              <span data-time="118.4">Oh-oh close enough</span><br />
+              <span data-time="121.6">Oh-oh tell me what are we waiting for</span>
             </p>
             <p>
-              I don&#x27;t need forever tonight<br />
-              I don&#x27;t need you to promise your life<br />
-              I just need you to look in my eyes<br />
-              And tell me you don&#x27;t feel it too
+              <span data-time="124.8">I don&#x27;t need forever tonight</span><br />
+              <span data-time="127.8">I don&#x27;t need you to promise your life</span><br />
+              <span data-time="130.8">I just need you to look in my eyes</span><br />
+              <span data-time="133.8">And tell me you don&#x27;t feel it too</span>
             </p>
             <p>
-              Cause I&#x27;m tired of calling it nothing<br />
-              When nothing keeps pulling me close<br />
-              Maybe the scariest thing isn&#x27;t losing you<br />
-              Maybe it&#x27;s never knowing
+              <span data-time="136.8">Cause I&#x27;m tired of calling it nothing</span><br />
+              <span data-time="139.8">When nothing keeps pulling me close</span><br />
+              <span data-time="142.8">Maybe the scariest thing isn&#x27;t losing you</span><br />
+              <span data-time="145.8">Maybe it&#x27;s never knowing</span>
             </p>
             <p>
-              We&#x27;re almost us almost something<br />
-              No more hiding what we&#x27;re feeling<br />
-              If you want me stop pretending<br />
-              If you don&#x27;t then let me go<br />
-              We&#x27;re one step from a different story<br />
-              And I&#x27;m done standing at the door<br />
-              Maybe almost isn&#x27;t enough<br />
-              Maybe I want something more<br />
-              No more almost almost us<br />
-              No more almost almost us<br />
-              You leave your jacket on my chair<br />
-              So I guess you&#x27;re coming back<br />
-              And this time when you look at me<br />
-              I&#x27;m gonna look right back
+              <span data-time="148.8">We&#x27;re almost us almost something</span><br />
+              <span data-time="151.2">No more hiding what we&#x27;re feeling</span><br />
+              <span data-time="153.6">If you want me stop pretending</span><br />
+              <span data-time="156">If you don&#x27;t then let me go</span><br />
+              <span data-time="158.4">We&#x27;re one step from a different story</span><br />
+              <span data-time="160.8">And I&#x27;m done standing at the door</span><br />
+              <span data-time="163.2">Maybe almost isn&#x27;t enough</span><br />
+              <span data-time="165.6">Maybe I want something more</span><br />
+              <span data-time="168">No more almost almost us</span><br />
+              <span data-time="170.4">No more almost almost us</span><br />
+              <span data-time="172.8">You leave your jacket on my chair</span><br />
+              <span data-time="174.6">So I guess you&#x27;re coming back</span><br />
+              <span data-time="176.4">And this time when you look at me</span><br />
+              <span data-time="178.2">I&#x27;m gonna look right back</span>
             </p>
           </div>
         </details>
       </section>
-      <footer id="credits" class="lower credits">
-        <h2>Behind the release</h2>
+      <section id="credits" class="lower credits" aria-labelledby="credits-title">
+        <header>
+          <p class="eyebrow"><span aria-hidden="true">04 / </span>Credits</p>
+          <h2 id="credits-title" class="section-title">Behind the release</h2>
+        </header>
         <dl>
           <div>
             <dt>Music and lyrics</dt>
-            <dd>Generated with Gemini</dd>
+            <dd>
+              <span class="credit-name">Google Gemini</span>
+              <span class="credit-note">Generated the music and lyrics.</span>
+            </dd>
           </div>
           <div>
             <dt>Cover artwork</dt>
-            <dd>Reconstructed from the original AI-generated cover</dd>
+            <dd>
+              <span class="credit-name">AI recreation</span>
+              <span class="credit-note">Based on the original AI-generated cover.</span>
+            </dd>
           </div>
           <div>
             <dt>Release page</dt>
-            <dd>Thirumalarao Parasavedi, with AI assistance</dd>
+            <dd>
+              <span class="credit-name">tiru</span>
+              <span class="credit-note">Built the release page with AI assistance.</span>
+            </dd>
           </div>
         </dl>
-      </footer>
+      </section>
     </main>
   </body>
 </html>
